@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">ChatTest</string>
+    <string name="chat_user_name">Sarah</string>
+    <string name="chat_user_photo">User photo</string>
+    <string name="chat_more_options">More options</string>
 </resources>
