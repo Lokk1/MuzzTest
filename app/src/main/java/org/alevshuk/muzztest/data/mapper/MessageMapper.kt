@@ -1,4 +1,4 @@
-package org.alevshuk.muzztest.data.database.mapper
+package org.alevshuk.muzztest.data.mapper
 
 import org.alevshuk.muzztest.data.database.entity.MessageEntity
 import org.alevshuk.muzztest.domain.model.Message

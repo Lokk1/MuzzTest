@@ -1,6 +1,8 @@
 package org.alevshuk.muzztest.data.database.mapper
 
 import org.alevshuk.muzztest.data.database.entity.MessageEntity
+import org.alevshuk.muzztest.data.mapper.toData
+import org.alevshuk.muzztest.data.mapper.toDomain
 import org.alevshuk.muzztest.domain.model.Author
 import org.alevshuk.muzztest.domain.model.Message
 import org.junit.Assert.assertEquals

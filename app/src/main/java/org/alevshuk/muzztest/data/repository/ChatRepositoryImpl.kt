@@ -4,8 +4,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.alevshuk.muzztest.data.database.dao.MessageDao
 import org.alevshuk.muzztest.data.database.entity.MessageEntity
-import org.alevshuk.muzztest.data.database.mapper.toData
-import org.alevshuk.muzztest.data.database.mapper.toDomain
+import org.alevshuk.muzztest.data.mapper.toData
+import org.alevshuk.muzztest.data.mapper.toDomain
 import org.alevshuk.muzztest.domain.model.Message
 import org.alevshuk.muzztest.domain.repository.ChatRepository
 import org.koin.core.annotation.Single
