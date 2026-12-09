@@ -25,7 +25,7 @@ fun TimeHeader(
     Text(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(top = 8.dp, bottom = 12.dp),
         text = buildAnnotatedString {
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
                 append(header.day)
@@ -45,6 +45,7 @@ private fun TimeHeaderPreview() {
     ChatTestTheme {
         TimeHeader(
             header = TimeHeaderUi(
+                messageId = 1,
                 day = "Thursday",
                 time = "11:59"
             )

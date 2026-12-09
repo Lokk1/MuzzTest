@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -45,7 +46,8 @@ private val ControlSize = 44.dp
 
 @Composable
 fun ChatInputBar(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSend: (String) -> Unit
 ) {
     val state = rememberTextFieldState()
 
@@ -75,7 +77,10 @@ fun ChatInputBar(
             )
             ChatSendButton(
                 enabled = state.text.isNotBlank(),
-                onClick = {},
+                onClick = {
+                    onSend(state.text.trim().toString())
+                    state.clearText()
+                },
             )
         }
     }

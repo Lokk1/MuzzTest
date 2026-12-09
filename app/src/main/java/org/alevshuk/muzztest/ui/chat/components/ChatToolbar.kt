@@ -1,6 +1,8 @@
 package org.alevshuk.muzztest.ui.chat.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,12 +24,15 @@ import androidx.compose.ui.unit.dp
 import org.alevshuk.muzztest.R
 import org.alevshuk.muzztest.ui.theme.ChatIconGrey
 import org.alevshuk.muzztest.ui.theme.ChatPink
+import org.alevshuk.muzztest.ui.theme.ChatSecondaryText
 import org.alevshuk.muzztest.ui.theme.ChatTextPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatToolbar(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isSendingAsCompanion: Boolean,
+    onToggleSender: () -> Unit
 ) {
     Surface(
         modifier = modifier,
@@ -37,6 +42,7 @@ fun ChatToolbar(
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             title = {
                 Row(
+                    modifier = Modifier.clickable(onClick = onToggleSender),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -46,12 +52,22 @@ fun ChatToolbar(
                         tint = ChatPink,
                         modifier = Modifier.size(40.dp),
                     )
-                    Text(
-                        text = stringResource(R.string.chat_user_name),
-                        color = ChatTextPrimary,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Column {
+                        Text(
+                            text = stringResource(R.string.chat_user_name),
+                            color = ChatTextPrimary,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.chat_sending_as,
+                                stringResource(if (isSendingAsCompanion) R.string.chat_user_name else R.string.chat_you)
+                            ),
+                            color = ChatSecondaryText,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
                 }
             },
             actions = {

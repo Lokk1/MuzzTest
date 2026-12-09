@@ -1,8 +1,9 @@
 package org.alevshuk.muzztest.ui.chat.model
 
 data class TimeHeaderUi(
+    val messageId: Long,
     val day: String,
-    val time: String,
+    val time: String
 ) : ChatItemUi {
-    override val key: String get() = "header_${day}_$time"
+    override val key: String get() = "header_$messageId"
 }

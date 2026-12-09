@@ -5,6 +5,7 @@ data class MessageUi(
     val text: String,
     val type: MessageType,
     val isRead: Boolean,
+    val isGroupedWithNext: Boolean
 ) : ChatItemUi {
     override val key: String get() = "message_$id"
 }

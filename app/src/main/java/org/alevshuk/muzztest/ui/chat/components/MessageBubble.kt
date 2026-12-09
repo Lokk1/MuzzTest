@@ -32,6 +32,8 @@ import org.alevshuk.muzztest.ui.theme.ChatTextPrimary
 
 private const val BubbleMaxWidthFraction = 0.8f
 private val BubbleCornerRadius = 20.dp
+private val DefaultSpacing = 8.dp
+private val GroupedSpacing = 2.dp
 
 private data class BubbleStyle(
     val alignment: Alignment.Horizontal,
@@ -76,7 +78,9 @@ fun MessageBubble(
     val style = message.type.style
 
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(bottom = if (message.isGroupedWithNext) GroupedSpacing else DefaultSpacing),
         horizontalAlignment = style.alignment,
     ) {
         Surface(
@@ -122,21 +126,24 @@ private fun ReadStatusIcon(
 private fun MessageBubblePreview() {
     ChatTestTheme {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(16.dp)
         ) {
             MessageBubble(
                 message = MessageUi(
                     id = 1,
-                    text = "Ok cool!", type = MessageType.Incoming,
-                    isRead = true
+                    text = "Ok cool!",
+                    type = MessageType.Incoming,
+                    isRead = true,
+                    isGroupedWithNext = false
                 )
             )
             MessageBubble(
                 message = MessageUi(
-                    id = 2, "What are you up to today?",
+                    id = 2,
+                    text = "What are you up to today?",
                     type = MessageType.Outgoing,
-                    isRead = true
+                    isRead = true,
+                    isGroupedWithNext = true
                 )
             )
             MessageBubble(
@@ -144,7 +151,8 @@ private fun MessageBubblePreview() {
                     id = 3,
                     text = "Does 7pm work for you? I've got to go pick up my little brother first from a party",
                     type = MessageType.Outgoing,
-                    isRead = false
+                    isRead = false,
+                    isGroupedWithNext = false
                 )
             )
         }

@@ -6,4 +6,6 @@
     <string name="chat_send">Send</string>
     <string name="chat_message_sent">Sent</string>
     <string name="chat_message_read">Read</string>
+    <string name="chat_sending_as">Sending as %1$s</string>
+    <string name="chat_you">You</string>
 </resources>

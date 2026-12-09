@@ -1,0 +1,62 @@
+package org.alevshuk.muzztest.ui.chat.mapper
+
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+import org.alevshuk.muzztest.domain.model.Author
+import org.alevshuk.muzztest.domain.model.Message
+import org.alevshuk.muzztest.ui.chat.model.ChatItemUi
+import org.alevshuk.muzztest.ui.chat.model.MessageType
+import org.alevshuk.muzztest.ui.chat.model.MessageUi
+import org.alevshuk.muzztest.ui.chat.model.TimeHeaderUi
+import java.time.Duration
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+private val SectionGap = Duration.ofHours(1)
+private val GroupingGap = Duration.ofSeconds(20)
+
+fun List<Message>.toChatItems(
+    zone: ZoneId = ZoneId.systemDefault(),
+    locale: Locale = Locale.getDefault()
+): ImmutableList<ChatItemUi> {
+    val dayFormatter = DateTimeFormatter.ofPattern("EEEE", locale).withZone(zone)
+    val timeFormatter = DateTimeFormatter.ofPattern("HH:mm", locale).withZone(zone)
+
+    return flatMapIndexed { index, message ->
+        val previous = getOrNull(index - 1)
+        val next = getOrNull(index + 1)
+        listOfNotNull(
+            if (previous == null || gap(previous, message) > SectionGap) {
+                TimeHeaderUi(
+                    messageId = message.id,
+                    day = dayFormatter.format(message.sentAt),
+                    time = timeFormatter.format(message.sentAt)
+                )
+            } else {
+                null
+            },
+            message.toMessageUi(
+                isGroupedWithNext = next != null && next.author == message.author && gap(message, next) < GroupingGap
+            )
+        )
+    }.toImmutableList()
+}
+
+private fun gap(
+    from: Message,
+    to: Message
+): Duration = Duration.between(from.sentAt, to.sentAt)
+
+private fun Message.toMessageUi(
+    isGroupedWithNext: Boolean
+) = MessageUi(
+    id = id,
+    text = text,
+    type = when (author) {
+        Author.Me -> MessageType.Outgoing
+        Author.Companion -> MessageType.Incoming
+    },
+    isRead = isRead,
+    isGroupedWithNext = isGroupedWithNext
+)

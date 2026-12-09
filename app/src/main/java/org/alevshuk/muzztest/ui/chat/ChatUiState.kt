@@ -6,4 +6,5 @@ import org.alevshuk.muzztest.ui.chat.model.ChatItemUi
 
 data class ChatUiState(
     val items: ImmutableList<ChatItemUi> = persistentListOf(),
+    val isSendingAsCompanion: Boolean = false
 )
