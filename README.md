@@ -21,6 +21,11 @@ right, messages sent as Sarah appear on the left.
 
 The toolbar has no back arrow. The app has a single screen, so there is nowhere to go back to.
 
+The toolbar shows a placeholder icon instead of Sarah's photo. The contact is fixed, so their name
+and avatar live in app resources rather than in the database. In a real app the contact (name and
+photo URL) would come from a profile repository, and the photo would be loaded with an image
+library such as Coil, with this icon as the placeholder while loading and on error.
+
 ## Architecture
 
 The app is a single activity with three layers:
