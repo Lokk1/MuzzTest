@@ -2,8 +2,8 @@ package org.alevshuk.muzztest.ui.chat
 
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import org.alevshuk.muzztest.ui.chat.model.MessageUi
+import org.alevshuk.muzztest.ui.chat.model.ChatItemUi
 
 data class ChatUiState(
-    val messages: ImmutableList<MessageUi> = persistentListOf(),
+    val items: ImmutableList<ChatItemUi> = persistentListOf(),
 )

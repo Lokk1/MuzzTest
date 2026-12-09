@@ -17,10 +17,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.alevshuk.muzztest.ui.chat.components.ChatInputBar
 import org.alevshuk.muzztest.ui.chat.components.ChatToolbar
 import org.alevshuk.muzztest.ui.chat.components.MessageBubble
-import org.alevshuk.muzztest.ui.chat.model.mockMessages
+import org.alevshuk.muzztest.ui.chat.components.TimeHeader
+import org.alevshuk.muzztest.ui.chat.model.ChatItemUi
+import org.alevshuk.muzztest.ui.chat.model.MessageUi
+import org.alevshuk.muzztest.ui.chat.model.TimeHeaderUi
+import org.alevshuk.muzztest.ui.chat.model.mockChatItems
 import org.alevshuk.muzztest.ui.theme.ChatTestTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -29,18 +34,18 @@ fun ChatScreen(
     modifier: Modifier = Modifier,
     viewModel: ChatViewModel = koinViewModel(),
 ) {
-    val state by viewModel.uiState.collectAsState()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     ChatContent(
-        state = state,
         modifier = modifier,
+        state = state
     )
 }
 
 @Composable
 private fun ChatContent(
-    state: ChatUiState,
     modifier: Modifier = Modifier,
+    state: ChatUiState
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -61,10 +66,14 @@ private fun ChatContent(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(
-                items = state.messages,
-                key = { it.id },
-            ) { message ->
-                MessageBubble(message = message)
+                items = state.items,
+                key = ChatItemUi::key,
+                contentType = { it::class },
+            ) { item ->
+                when (item) {
+                    is MessageUi -> MessageBubble(message = item)
+                    is TimeHeaderUi -> TimeHeader(header = item)
+                }
             }
         }
     }
@@ -74,6 +83,10 @@ private fun ChatContent(
 @Composable
 private fun ChatScreenPreview() {
     ChatTestTheme {
-        ChatContent(state = ChatUiState(messages = mockMessages))
+        ChatContent(
+            state = ChatUiState(
+                items = mockChatItems
+            )
+        )
     }
 }
