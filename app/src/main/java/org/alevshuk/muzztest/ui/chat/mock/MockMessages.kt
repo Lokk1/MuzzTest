@@ -1,4 +1,4 @@
-package org.alevshuk.muzztest.data.mock
+package org.alevshuk.muzztest.ui.chat.mock
 
 import org.alevshuk.muzztest.domain.model.Author
 import org.alevshuk.muzztest.domain.model.Message
@@ -18,5 +18,5 @@ fun mockMessages(now: Instant = Instant.now()): List<Message> {
         Message(7, "Actually just about to go shopping, got any recommendations for a good shoe shop? I'm a fashion disaster", Author.Companion, conversation.plusSeconds(215), isRead = true),
         Message(8, "The last one went on for hours", Author.Companion, conversation.plusSeconds(225), isRead = true),
         Message(9, "Hey, Sara looks great", Author.Me, now.minus(Duration.ofMinutes(5)), isRead = false),
-    )
+    ).asReversed()
 }

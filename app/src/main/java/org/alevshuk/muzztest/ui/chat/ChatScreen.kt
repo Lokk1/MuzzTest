@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.alevshuk.muzztest.data.mock.mockMessages
+import org.alevshuk.muzztest.ui.chat.mock.mockMessages
 import org.alevshuk.muzztest.ui.chat.components.ChatInputBar
 import org.alevshuk.muzztest.ui.chat.components.ChatToolbar
 import org.alevshuk.muzztest.ui.chat.components.MessageBubble
@@ -53,9 +53,9 @@ private fun ChatContent(
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
 
-    LaunchedEffect(state.items.lastOrNull()?.key) {
+    LaunchedEffect(state.items.firstOrNull()?.key) {
         if (state.items.isNotEmpty()) {
-            listState.animateScrollToItem(state.items.lastIndex)
+            listState.animateScrollToItem(0)
         }
     }
 
@@ -83,6 +83,7 @@ private fun ChatContent(
                 },
             state = listState,
             contentPadding = PaddingValues(16.dp),
+            reverseLayout = true
         ) {
             items(
                 items = state.items,

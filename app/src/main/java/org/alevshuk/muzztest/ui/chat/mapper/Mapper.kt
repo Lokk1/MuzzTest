@@ -17,8 +17,8 @@ private val SectionGap = Duration.ofHours(1)
 private val GroupingGap = Duration.ofSeconds(20)
 
 /**
- * Maps messages to chat list items.
- * A [TimeHeaderUi] is added before the first message and before any message sent more than an hour after the previous one.
+ * Maps messages sorted newest first to chat list items for a reversed list.
+ * A [TimeHeaderUi] is placed above the first message and above any message sent more than an hour after the previous one.
  * A message is grouped with the next one (smaller spacing) if the same author sent the next one within 20 seconds.
  */
 fun List<Message>.toUi(
@@ -29,9 +29,12 @@ fun List<Message>.toUi(
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm", locale).withZone(zone)
 
     return flatMapIndexed { index, message ->
-        val previous = getOrNull(index - 1)
-        val next = getOrNull(index + 1)
+        val next = getOrNull(index - 1)
+        val previous = getOrNull(index + 1)
         listOfNotNull(
+            message.toMessageUi(
+                isGroupedWithNext = next != null && next.author == message.author && gap(message, next) < GroupingGap
+            ),
             if (previous == null || gap(previous, message) > SectionGap) {
                 TimeHeaderUi(
                     messageId = message.id,
@@ -40,10 +43,7 @@ fun List<Message>.toUi(
                 )
             } else {
                 null
-            },
-            message.toMessageUi(
-                isGroupedWithNext = next != null && next.author == message.author && gap(message, next) < GroupingGap
-            )
+            }
         )
     }.toImmutableList()
 }

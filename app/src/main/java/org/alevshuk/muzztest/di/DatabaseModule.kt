@@ -1,0 +1,22 @@
+package org.alevshuk.muzztest.di
+
+import android.content.Context
+import androidx.room.Room
+import org.alevshuk.muzztest.data.local.ChatDatabase
+import org.alevshuk.muzztest.data.local.dao.MessageDao
+import org.koin.core.annotation.Module
+import org.koin.core.annotation.Single
+
+@Module
+class DatabaseModule {
+
+    @Single
+    fun database(
+        context: Context
+    ): ChatDatabase = Room.databaseBuilder(context, ChatDatabase::class.java, "chat.db").build()
+
+    @Single
+    fun messageDao(
+        database: ChatDatabase
+    ): MessageDao = database.messageDao()
+}

@@ -37,15 +37,15 @@ class ChatItemsMapperTest {
     fun `first message is preceded by formatted header`() {
         val items = listOf(message(1, Author.Me, Duration.ZERO)).toItems()
 
-        assertEquals(TimeHeaderUi(messageId = 1, day = "Thursday", time = "11:59"), items.first())
-        assertTrue(items[1] is MessageUi)
+        assertTrue(items.first() is MessageUi)
+        assertEquals(TimeHeaderUi(messageId = 1, day = "Thursday", time = "11:59"), items.last())
     }
 
     @Test
     fun `gap of exactly one hour does not start new section`() {
         val items = listOf(
-            message(1, Author.Me, Duration.ZERO),
-            message(2, Author.Me, Duration.ofHours(1))
+            message(2, Author.Me, Duration.ofHours(1)),
+            message(1, Author.Me, Duration.ZERO)
         ).toItems()
 
         assertEquals(listOf(1L), items.headers().map { it.messageId })
@@ -54,51 +54,51 @@ class ChatItemsMapperTest {
     @Test
     fun `gap over one hour starts new section`() {
         val items = listOf(
-            message(1, Author.Me, Duration.ZERO),
-            message(2, Author.Companion, Duration.ofHours(1).plusSeconds(1))
+            message(2, Author.Companion, Duration.ofHours(1).plusSeconds(1)),
+            message(1, Author.Me, Duration.ZERO)
         ).toItems()
 
-        assertEquals(listOf(1L, 2L), items.headers().map { it.messageId })
-        assertEquals(TimeHeaderUi(messageId = 2, day = "Thursday", time = "12:59"), items[2])
+        assertEquals(listOf(2L, 1L), items.headers().map { it.messageId })
+        assertEquals(TimeHeaderUi(messageId = 2, day = "Thursday", time = "12:59"), items[1])
     }
 
     @Test
     fun `same author within 20 seconds is grouped`() {
         val items = listOf(
-            message(1, Author.Companion, Duration.ZERO),
-            message(2, Author.Companion, Duration.ofSeconds(19))
+            message(2, Author.Companion, Duration.ofSeconds(19)),
+            message(1, Author.Companion, Duration.ZERO)
         ).toItems()
 
-        assertEquals(listOf(true, false), items.messages().map { it.isGroupedWithNext })
+        assertEquals(listOf(false, true), items.messages().map { it.isGroupedWithNext })
     }
 
     @Test
     fun `same author after 20 seconds is not grouped`() {
         val items = listOf(
-            message(1, Author.Companion, Duration.ZERO),
-            message(2, Author.Companion, Duration.ofSeconds(20))
+            message(2, Author.Companion, Duration.ofSeconds(20)),
+            message(1, Author.Companion, Duration.ZERO)
         ).toItems()
 
-        assertFalse(items.messages().first().isGroupedWithNext)
+        assertFalse(items.messages().last().isGroupedWithNext)
     }
 
     @Test
     fun `different author within 20 seconds is not grouped`() {
         val items = listOf(
-            message(1, Author.Me, Duration.ZERO),
-            message(2, Author.Companion, Duration.ofSeconds(5))
+            message(2, Author.Companion, Duration.ofSeconds(5)),
+            message(1, Author.Me, Duration.ZERO)
         ).toItems()
 
-        assertFalse(items.messages().first().isGroupedWithNext)
+        assertFalse(items.messages().last().isGroupedWithNext)
     }
 
     @Test
     fun `author is mapped to message type`() {
         val items = listOf(
-            message(1, Author.Me, Duration.ZERO),
-            message(2, Author.Companion, Duration.ofSeconds(30))
+            message(2, Author.Companion, Duration.ofSeconds(30)),
+            message(1, Author.Me, Duration.ZERO)
         ).toItems()
 
-        assertEquals(listOf(MessageType.Outgoing, MessageType.Incoming), items.messages().map { it.type })
+        assertEquals(listOf(MessageType.Incoming, MessageType.Outgoing), items.messages().map { it.type })
     }
 }

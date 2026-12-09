@@ -10,9 +10,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.alevshuk.muzztest.domain.model.Author
+import org.alevshuk.muzztest.domain.model.Message
 import org.alevshuk.muzztest.domain.repository.ChatRepository
 import org.alevshuk.muzztest.ui.chat.mapper.toUi
 import org.koin.android.annotation.KoinViewModel
+import java.time.Instant
 
 @KoinViewModel
 class ChatViewModel(
@@ -39,7 +41,15 @@ class ChatViewModel(
         text: String
     ) {
         viewModelScope.launch {
-            chatRepository.sendMessage(text, sender.value)
+            chatRepository.sendMessage(
+                Message(
+                    id = 0,
+                    text = text,
+                    author = sender.value,
+                    sentAt = Instant.now(),
+                    isRead = false
+                )
+            )
         }
     }
 
