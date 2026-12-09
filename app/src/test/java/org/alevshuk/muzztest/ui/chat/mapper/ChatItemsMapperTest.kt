@@ -27,7 +27,7 @@ class ChatItemsMapperTest {
         isRead = false
     )
 
-    private fun List<Message>.toItems(): List<ChatItemUi> = toChatItems(ZoneOffset.UTC, Locale.US)
+    private fun List<Message>.toItems(): List<ChatItemUi> = toUi(ZoneOffset.UTC, Locale.US)
 
     private fun List<ChatItemUi>.messages() = filterIsInstance<MessageUi>()
 

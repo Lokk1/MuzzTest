@@ -16,7 +16,12 @@ import java.util.Locale
 private val SectionGap = Duration.ofHours(1)
 private val GroupingGap = Duration.ofSeconds(20)
 
-fun List<Message>.toChatItems(
+/**
+ * Maps messages to chat list items.
+ * A [TimeHeaderUi] is added before the first message and before any message sent more than an hour after the previous one.
+ * A message is grouped with the next one (smaller spacing) if the same author sent the next one within 20 seconds.
+ */
+fun List<Message>.toUi(
     zone: ZoneId = ZoneId.systemDefault(),
     locale: Locale = Locale.getDefault()
 ): ImmutableList<ChatItemUi> {

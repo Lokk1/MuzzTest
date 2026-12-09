@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.alevshuk.muzztest.domain.model.Author
 import org.alevshuk.muzztest.domain.repository.ChatRepository
-import org.alevshuk.muzztest.ui.chat.mapper.toChatItems
+import org.alevshuk.muzztest.ui.chat.mapper.toUi
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
@@ -26,7 +26,7 @@ class ChatViewModel(
         sender
     ) { messages, sender ->
         ChatUiState(
-            items = messages.toChatItems(),
+            items = messages.toUi(),
             isSendingAsCompanion = sender == Author.Companion
         )
     }.stateIn(

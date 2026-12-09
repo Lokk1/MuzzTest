@@ -23,7 +23,7 @@ import org.alevshuk.muzztest.ui.chat.components.ChatInputBar
 import org.alevshuk.muzztest.ui.chat.components.ChatToolbar
 import org.alevshuk.muzztest.ui.chat.components.MessageBubble
 import org.alevshuk.muzztest.ui.chat.components.TimeHeader
-import org.alevshuk.muzztest.ui.chat.mapper.toChatItems
+import org.alevshuk.muzztest.ui.chat.mapper.toUi
 import org.alevshuk.muzztest.ui.chat.model.ChatItemUi
 import org.alevshuk.muzztest.ui.chat.model.MessageUi
 import org.alevshuk.muzztest.ui.chat.model.TimeHeaderUi
@@ -104,7 +104,7 @@ private fun ChatScreenPreview() {
     ChatTestTheme {
         ChatContent(
             state = ChatUiState(
-                items = mockMessages().toChatItems()
+                items = mockMessages().toUi()
             )
         )
     }
