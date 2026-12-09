@@ -5,8 +5,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
-import org.alevshuk.muzztest.data.local.ChatLocalDataSource
-import org.alevshuk.muzztest.data.local.entity.MessageEntity
+import org.alevshuk.muzztest.data.database.dao.MessageDao
+import org.alevshuk.muzztest.data.database.entity.MessageEntity
 import org.alevshuk.muzztest.domain.model.Author
 import org.alevshuk.muzztest.domain.model.Message
 import org.junit.Assert.assertEquals
@@ -17,13 +17,13 @@ class ChatRepositoryImplTest {
 
     private val sentAt = Instant.parse("2026-12-10T11:59:00Z")
 
-    private val dataSource = FakeChatLocalDataSource()
+    private val messageDao = FakeMessageDao()
 
-    private val repository = ChatRepositoryImpl(dataSource)
+    private val repository = ChatRepositoryImpl(messageDao)
 
     @Test
     fun `observeMessages maps entities to domain`() = runBlocking {
-        dataSource.messages.value = listOf(
+        messageDao.messages.value = listOf(
             MessageEntity(id = 1, text = "Hi", author = Author.Me, sentAt = sentAt.toEpochMilli(), isRead = true)
         )
 
@@ -41,17 +41,17 @@ class ChatRepositoryImplTest {
 
         assertEquals(
             listOf(MessageEntity(id = 0, text = "Hello", author = Author.Companion, sentAt = sentAt.toEpochMilli(), isRead = false)),
-            dataSource.messages.value
+            messageDao.messages.value
         )
         assertEquals(listOf(message), repository.observeMessages().first())
     }
 
-    private class FakeChatLocalDataSource : ChatLocalDataSource {
+    private class FakeMessageDao : MessageDao {
 
         val messages = MutableStateFlow(emptyList<MessageEntity>())
 
         override fun observeMessages(): Flow<List<MessageEntity>> = messages
 
-        override suspend fun insertMessage(message: MessageEntity) = messages.update { it + message }
+        override suspend fun insert(message: MessageEntity) = messages.update { it + message }
     }
 }

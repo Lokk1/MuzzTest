@@ -2,8 +2,8 @@ package org.alevshuk.muzztest.di
 
 import android.content.Context
 import androidx.room.Room
-import org.alevshuk.muzztest.data.local.ChatDatabase
-import org.alevshuk.muzztest.data.local.dao.MessageDao
+import org.alevshuk.muzztest.data.database.ChatDatabase
+import org.alevshuk.muzztest.data.database.dao.MessageDao
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
 

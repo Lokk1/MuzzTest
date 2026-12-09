@@ -1,4 +1,4 @@
-package org.alevshuk.muzztest.data.local.entity
+package org.alevshuk.muzztest.data.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

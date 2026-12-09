@@ -1,6 +1,6 @@
-package org.alevshuk.muzztest.data.local.mapper
+package org.alevshuk.muzztest.data.database.mapper
 
-import org.alevshuk.muzztest.data.local.entity.MessageEntity
+import org.alevshuk.muzztest.data.database.entity.MessageEntity
 import org.alevshuk.muzztest.domain.model.Message
 import java.time.Instant
 
