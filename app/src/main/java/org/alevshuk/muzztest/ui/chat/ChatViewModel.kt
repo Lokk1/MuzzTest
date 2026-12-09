@@ -1,19 +1,18 @@
 package org.alevshuk.muzztest.ui.chat
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
-import org.alevshuk.muzztest.domain.model.Message
+import kotlinx.coroutines.flow.asStateFlow
 import org.alevshuk.muzztest.domain.repository.ChatRepository
+import org.alevshuk.muzztest.ui.chat.model.mockMessages
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
 class ChatViewModel(
-    chatRepository: ChatRepository,
+    private val chatRepository: ChatRepository,
 ) : ViewModel() {
 
-    val messages: StateFlow<List<Message>> = chatRepository.observeMessages()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val _uiState = MutableStateFlow(ChatUiState(messages = mockMessages))
+    val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
 }
