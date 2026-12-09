@@ -46,6 +46,19 @@ class ChatRepositoryImplTest {
         assertEquals(listOf(message), repository.observeMessages().first())
     }
 
+    @Test
+    fun `companion reply marks my messages as read`() = runBlocking {
+        messageDao.messages.value = listOf(
+            MessageEntity(id = 1, text = "Hi", author = Author.Me, sentAt = sentAt.toEpochMilli(), isRead = false)
+        )
+
+        repository.sendMessage(
+            Message(id = 2, text = "Hey", author = Author.Companion, sentAt = sentAt.plusSeconds(5), isRead = false)
+        )
+
+        assertEquals(listOf(true, false), repository.observeMessages().first().map { it.isRead })
+    }
+
     private class FakeMessageDao : MessageDao {
 
         val messages = MutableStateFlow(emptyList<MessageEntity>())
@@ -53,5 +66,9 @@ class ChatRepositoryImplTest {
         override fun observeMessages(): Flow<List<MessageEntity>> = messages
 
         override suspend fun insert(message: MessageEntity) = messages.update { it + message }
+
+        override suspend fun markAsReadBy(reader: Author) = messages.update { entities ->
+            entities.map { if (it.author != reader) it.copy(isRead = true) else it }
+        }
     }
 }

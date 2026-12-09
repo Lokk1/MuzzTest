@@ -1,5 +1,10 @@
 package org.alevshuk.muzztest.ui.chat.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -113,12 +118,18 @@ fun MessageBubble(
 private fun ReadStatusIcon(
     isRead: Boolean
 ) {
-    Icon(
-        modifier = Modifier.size(14.dp),
-        painter = painterResource(if (isRead) R.drawable.ic_done_all else R.drawable.ic_check),
-        contentDescription = stringResource(if (isRead) R.string.chat_message_read else R.string.chat_message_sent),
-        tint = if (isRead) ChatReadTick else Color.White.copy(alpha = 0.7f),
-    )
+    AnimatedContent(
+        targetState = isRead,
+        transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.5f)) togetherWith fadeOut() },
+        label = "readStatus",
+    ) { read ->
+        Icon(
+            modifier = Modifier.size(14.dp),
+            painter = painterResource(if (read) R.drawable.ic_done_all else R.drawable.ic_check),
+            contentDescription = stringResource(if (read) R.string.chat_message_read else R.string.chat_message_sent),
+            tint = if (read) ChatReadTick else Color.White.copy(alpha = 0.7f),
+        )
+    }
 }
 
 @Preview(showBackground = true)

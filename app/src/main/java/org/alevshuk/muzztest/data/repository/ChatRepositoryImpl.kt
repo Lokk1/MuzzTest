@@ -20,6 +20,6 @@ class ChatRepositoryImpl(
         .map { messages -> messages.map(MessageEntity::toDomain) }
 
     override suspend fun sendMessage(message: Message) {
-        messageDao.insert(message.toData())
+        messageDao.insertAndMarkRead(message.toData())
     }
 }
