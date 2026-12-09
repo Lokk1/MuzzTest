@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.alevshuk.muzztest.ui.chat.mock.mockMessages
+import org.alevshuk.muzztest.data.mock.mockMessages
 import org.alevshuk.muzztest.ui.chat.components.ChatInputBar
 import org.alevshuk.muzztest.ui.chat.components.ChatToolbar
 import org.alevshuk.muzztest.ui.chat.components.MessageBubble

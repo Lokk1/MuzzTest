@@ -1,4 +1,4 @@
-package org.alevshuk.muzztest.ui.chat.mock
+package org.alevshuk.muzztest.data.mock
 
 import org.alevshuk.muzztest.domain.model.Author
 import org.alevshuk.muzztest.domain.model.Message
