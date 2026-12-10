@@ -42,6 +42,21 @@ class ChatItemsMapperTest {
     }
 
     @Test
+    fun `empty list maps to no items`() {
+        assertTrue(emptyList<Message>().toItems().isEmpty())
+    }
+
+    @Test
+    fun `new section on next day shows its own day name`() {
+        val items = listOf(
+            message(2, Author.Me, Duration.ofDays(1)),
+            message(1, Author.Me, Duration.ZERO)
+        ).toItems()
+
+        assertEquals(listOf("Friday", "Thursday"), items.headers().map { it.day })
+    }
+
+    @Test
     fun `gap of exactly one hour does not start new section`() {
         val items = listOf(
             message(2, Author.Me, Duration.ofHours(1)),
